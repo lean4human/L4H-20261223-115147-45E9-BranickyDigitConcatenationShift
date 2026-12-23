@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "digits of 2^k",
+      "id": "input",
+      "lean_fragment": "Nat.digits 10 (2 ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sum and product",
+      "id": "sum",
+      "lean_fragment": "(Nat.digits 10 (2 ^ k)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sum and product",
+      "id": "product",
+      "lean_fragment": "(Nat.digits 10 (2 ^ k)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "decimal concatenation",
+      "id": "join",
+      "lean_fragment": "x * 10 ^ (max 1 (Nat.digits 10 y).length) + y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "allowing leading zeros",
+      "id": "leading",
+      "lean_fragment": "max 1 (Nat.digits 10 y).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in either order",
+      "id": "first",
+      "lean_fragment": "graysonJoin (graysonSum k) (graysonProduct k) = 2 ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in either order",
+      "id": "second",
+      "lean_fragment": "graysonJoin (graysonProduct k) (graysonSum k) = 2 ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a power of 2",
+      "id": "power",
+      "lean_fragment": "∃ m : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A095412",
+      "id": "test",
+      "lean_fragment": "∃ m : ℕ, graysonSum k = 2 ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)",
+      "id": "ascending",
+      "lean_fragment": "((Finset.range k).filter P).card + 1 = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n >= 2",
+      "id": "start",
+      "lean_fragment": "∀ n k : ℕ, 2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)",
+      "id": "nth",
+      "lean_fragment": "graysonTerm graysonHit n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A095412(n+5)",
+      "id": "offset",
+      "lean_fragment": "graysonTerm graysonSumHit (n + 5) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = A095412(n+5)",
+      "id": "same",
+      "lean_fragment": "graysonTerm graysonHit n k ↔ graysonTerm graysonSumHit (n + 5) k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f8ad2ca849d1e7446614f322a9e5bf2434541d9",
+  "reading": {
+    "en": {
+      "contribution": "The prediction concerns all subsequent ranks and does not assume that every sufficiently large power of two has a zero digit.",
+      "credit": "Michael S. Branicky proposed the shift in Dean Grayson’s A402181 on November 16, 2026. The comparison sequence is A095412 by Labos Elemer. The parenthetical A063565 in the preceding comment refers to a different sequence.",
+      "motivation": "When a digit vanishes, writing the product first makes the joined integer equal to the sum. The issue is whether the two lists stay aligned.",
+      "statement": "For $k\\ge0$, let $S(k)$ and $P(k)$ be the sum and product of the decimal digits of $2^k$. Write $x\\Vert y$ for the integer read by appending the decimal digits of $y$ to those of $x$, with $0$ written as a single digit. List in increasing order all exponents $k$ for which $S(k)\\Vert P(k)$ or $P(k)\\Vert S(k)$ is a power of two. Call this list $a$, starting at index $1$.\n\nLet $b$ list in increasing order, also starting at index $1$, all $k\\ge0$ such that $S(k)$ is a power of two. Is it true that\n$$a(n)=b(n+5)\\qquad(n\\ge2)?$$\nEquivalently, for every $n\\ge2$ and $k\\ge0$, is $k$ the $n$-th term of $a$ if and only if it is the $(n+5)$-th term of $b$? This compares the two lists without assuming that either is infinite.",
+      "title": "Does concatenating the digit sum and product of powers of two shift the index by five?"
+    },
+    "zh": {
+      "contribution": "猜想涉及此后所有下标，没有预设充分大的二的幂都含有数字零。",
+      "credit": "Michael S. Branicky 于二〇二六年十一月十六日在 Dean Grayson 的 A402181 中提出这一猜想。公式比较的是 Labos Elemer 的 A095412。前一条评论括号内的 A063565 另有所指。",
+      "motivation": "若某一位为零，把数字积写在前面会得到数字和本身。问题在于两个数列能否一直对齐。",
+      "statement": "对非负整数 $k$，记 $2^k$ 的十进制数字之和为 $S(k)$，各位数字之积为 $P(k)$。把 $y$ 的十进制表示接在 $x$ 的十进制表示后面，所得整数记为 $x\\Vert y$，其中零写成一位。将满足 $S(k)\\Vert P(k)$ 或 $P(k)\\Vert S(k)$ 是二的幂的指数 $k$ 从小到大排列，得到从第 $1$ 项开始的数列 $a$。\n\n将满足 $S(k)$ 是二的幂的所有非负整数 $k$ 从小到大排列，得到同样从第 $1$ 项开始的数列 $b$。是否有\n$$a(n)=b(n+5)\\qquad(n\\ge2)$$？\n具体地说，对每个 $n\\ge2$ 和 $k\\ge0$，$k$ 是 $a$ 的第 $n$ 项是否等价于它是 $b$ 的第 $n+5$ 项？这里不预设任一数列有无穷多项。",
+      "title": "二的幂的数字和与数字积拼接后，两个数列的下标是否恰好相差五？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-115147-45E9-BranickyDigitConcatenationShift",
+  "review_scope": {
+    "boundary_cases": "Each rank is one plus the count of strictly smaller exponents satisfying its own condition. A term must itself satisfy that condition. At index two the ranks compared are two and seven. Neither missing terms nor exponent zero are represented by a default value.",
+    "correspondence": {
+      "conclusion": "The predicates for the two indicated ranks select exactly the same exponents.",
+      "correspondence": "Nat.digits gives the digits in reverse order, which does not change their sum or product. The second block occupies its decimal length, or one place for zero. Both orders are tested using a natural exponent, including the zeroth power. Each rank is one plus the count of strictly smaller exponents satisfying its own condition. A term must itself satisfy that condition. At index two the ranks compared are two and seven. Neither missing terms nor exponent zero are represented by a default value.",
+      "definitions": "Use nonnegative integer exponents, including zero. Write each number in ordinary decimal notation before joining. Zero occupies one position. Read the result as an integer, ignoring any leading zero.",
+      "hypotheses": "All integer ranks from two and all nonnegative candidate exponents. Both tests include the zeroth power of two.",
+      "reviewer": "site-review-UaTggv1jRIUGKqe0iYsvzz3sHI235YsM_V8oVEPR7Gc",
+      "scope": "Each rank is one plus the count of strictly smaller exponents satisfying its own condition. A term must itself satisfy that condition. At index two the ranks compared are two and seven. Neither missing terms nor exponent zero are represented by a default value.",
+      "source_statement": "For $k\\ge0$, let $S(k)$ and $P(k)$ be the sum and product of the decimal digits of $2^k$. Write $x\\Vert y$ for the integer read by appending the decimal digits of $y$ to those of $x$, with $0$ written as a single digit. List in increasing order all exponents $k$ for which $S(k)\\Vert P(k)$ or $P(k)\\Vert S(k)$ is a power of two. Call this list $a$, starting at index $1$.\n\nLet $b$ list in increasing order, also starting at index $1$, all $k\\ge0$ such that $S(k)$ is a power of two. Is it true that\n$$a(n)=b(n+5)\\qquad(n\\ge2)?$$\nEquivalently, for every $n\\ge2$ and $k\\ge0$, is $k$ the $n$-th term of $a$ if and only if it is the $(n+5)$-th term of $b$? This compares the two lists without assuming that either is infinite."
+    },
+    "dependencies": "Natural number arithmetic, base ten digit lists, sums and products of digits, decimal place values and finite counts.",
+    "domains": "Use nonnegative integer exponents, including zero. Write each number in ordinary decimal notation before joining. Zero occupies one position. Read the result as an integer, ignoring any leading zero.",
+    "nonvacuity": "The second concatenation hit and seventh digit sum hit are both eighty five. The first entries differ, so the starting rank matters.",
+    "preparer": "site-publication-2f8ad2ca849d1e7446614f322a9e5bf2434541d9",
+    "reviewer": "site-review-UaTggv1jRIUGKqe0iYsvzz3sHI235YsM_V8oVEPR7Gc",
+    "source_sha256": "1bdbe96e9eb8a22bf88a1133da26bacf6050512d73464594ed12953b58745a91",
+    "target_digest": "6f6ad75af89e9fcf572f28458a06cbb5e09142c6007377897cab0eaa16dfe185"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael S. Branicky"
+    ],
+    "locator": "OEIS A402181, revision fifteen, lines four and seven, the concatenation rule and the conjecture by Michael S. Branicky, with offset on line twenty four",
+    "path": "README.md",
+    "prior_credit": "Michael S. Branicky proposed the shift in Dean Grayson’s A402181 on November 16, 2026. The comparison sequence is A095412 by Labos Elemer. The parenthetical A063565 in the preceding comment refers to a different sequence.",
+    "revision": "2f8ad2ca849d1e7446614f322a9e5bf2434541d9",
+    "sha256": "1bdbe96e9eb8a22bf88a1133da26bacf6050512d73464594ed12953b58745a91"
+  },
+  "source_digest": "1bdbe96e9eb8a22bf88a1133da26bacf6050512d73464594ed12953b58745a91",
+  "sources": {
+    "README.md": {
+      "sha256": "1bdbe96e9eb8a22bf88a1133da26bacf6050512d73464594ed12953b58745a91"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Finset.Card\n\ndef graysonSum (k : ℕ) : ℕ := (Nat.digits 10 (2 ^ k)).sum\n\ndef graysonProduct (k : ℕ) : ℕ := (Nat.digits 10 (2 ^ k)).prod\n\ndef graysonJoin (x y : ℕ) : ℕ := x * 10 ^ (max 1 (Nat.digits 10 y).length) + y\n\ndef graysonHit (k : ℕ) : Prop :=\n  ∃ m : ℕ, graysonJoin (graysonSum k) (graysonProduct k) = 2 ^ m ∨\n    graysonJoin (graysonProduct k) (graysonSum k) = 2 ^ m\n\ndef graysonSumHit (k : ℕ) : Prop := ∃ m : ℕ, graysonSum k = 2 ^ m\n\nopen scoped Classical\n\nnoncomputable def graysonTerm (P : ℕ → Prop) (n k : ℕ) : Prop :=\n  P k ∧ ((Finset.range k).filter P).card + 1 = n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ n →\n    (graysonTerm graysonHit n k ↔ graysonTerm graysonSumHit (n + 5) k)\n",
+    "state": "preparing",
+    "target_digest": "6f6ad75af89e9fcf572f28458a06cbb5e09142c6007377897cab0eaa16dfe185"
+  },
+  "target_id": "proposition"
+}
