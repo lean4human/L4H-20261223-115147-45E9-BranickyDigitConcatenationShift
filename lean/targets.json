@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6f6ad75af89e9fcf572f28458a06cbb5e09142c6007377897cab0eaa16dfe185",
-      "source": {
-        "revision": "2f8ad2ca849d1e7446614f322a9e5bf2434541d9",
-        "path": "README.md",
-        "sha256": "1bdbe96e9eb8a22bf88a1133da26bacf6050512d73464594ed12953b58745a91",
-        "authors": [
-          "Michael S. Branicky"
-        ],
-        "locator": "OEIS A402181, revision fifteen, lines four and seven, the concatenation rule and the conjecture by Michael S. Branicky, with offset on line twenty four",
-        "prior_credit": "Michael S. Branicky proposed the shift in Dean Grayson’s A402181 on November 16, 2026. The comparison sequence is A095412 by Labos Elemer. The parenthetical A063565 in the preceding comment refers to a different sequence."
-      },
       "reading": {
         "en": {
           "statement": "For $k\\ge0$, let $S(k)$ and $P(k)$ be the sum and product of the decimal digits of $2^k$. Write $x\\Vert y$ for the integer read by appending the decimal digits of $y$ to those of $x$, with $0$ written as a single digit. List in increasing order all exponents $k$ for which $S(k)\\Vert P(k)$ or $P(k)\\Vert S(k)$ is a power of two. Call this list $a$, starting at index $1$.\n\nLet $b$ list in increasing order, also starting at index $1$, all $k\\ge0$ such that $S(k)$ is a power of two. Is it true that\n$$a(n)=b(n+5)\\qquad(n\\ge2)?$$\nEquivalently, for every $n\\ge2$ and $k\\ge0$, is $k$ the $n$-th term of $a$ if and only if it is the $(n+5)$-th term of $b$? This compares the two lists without assuming that either is infinite.",
@@ -35,7 +23,43 @@
           "title": "二的幂的数字和与数字积拼接后，两个数列的下标是否恰好相差五？",
           "value": "猜想涉及此后所有下标，没有预设充分大的二的幂都含有数字零。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Each rank is one plus the count of strictly smaller exponents satisfying its own condition. A term must itself satisfy that condition. At index two the ranks compared are two and seven. Neither missing terms nor exponent zero are represented by a default value.",
+        "correspondence": {
+          "conclusion": "The predicates for the two indicated ranks select exactly the same exponents.",
+          "correspondence": "Nat.digits gives the digits in reverse order, which does not change their sum or product. The second block occupies its decimal length, or one place for zero. Both orders are tested using a natural exponent, including the zeroth power. Each rank is one plus the count of strictly smaller exponents satisfying its own condition. A term must itself satisfy that condition. At index two the ranks compared are two and seven. Neither missing terms nor exponent zero are represented by a default value.",
+          "definitions": "Use nonnegative integer exponents, including zero. Write each number in ordinary decimal notation before joining. Zero occupies one position. Read the result as an integer, ignoring any leading zero.",
+          "hypotheses": "All integer ranks from two and all nonnegative candidate exponents. Both tests include the zeroth power of two.",
+          "reviewer": "site-review-UaTggv1jRIUGKqe0iYsvzz3sHI235YsM_V8oVEPR7Gc",
+          "scope": "Each rank is one plus the count of strictly smaller exponents satisfying its own condition. A term must itself satisfy that condition. At index two the ranks compared are two and seven. Neither missing terms nor exponent zero are represented by a default value.",
+          "source_statement": "For $k\\ge0$, let $S(k)$ and $P(k)$ be the sum and product of the decimal digits of $2^k$. Write $x\\Vert y$ for the integer read by appending the decimal digits of $y$ to those of $x$, with $0$ written as a single digit. List in increasing order all exponents $k$ for which $S(k)\\Vert P(k)$ or $P(k)\\Vert S(k)$ is a power of two. Call this list $a$, starting at index $1$.\n\nLet $b$ list in increasing order, also starting at index $1$, all $k\\ge0$ such that $S(k)$ is a power of two. Is it true that\n$$a(n)=b(n+5)\\qquad(n\\ge2)?$$\nEquivalently, for every $n\\ge2$ and $k\\ge0$, is $k$ the $n$-th term of $a$ if and only if it is the $(n+5)$-th term of $b$? This compares the two lists without assuming that either is infinite."
+        },
+        "dependencies": "Natural number arithmetic, base ten digit lists, sums and products of digits, decimal place values and finite counts.",
+        "domains": "Use nonnegative integer exponents, including zero. Write each number in ordinary decimal notation before joining. Zero occupies one position. Read the result as an integer, ignoring any leading zero.",
+        "evidence": {
+          "audit_sha256": "ba53a9ff353568a3a876a49885af13756e71f870c1b66376347588e7d55824e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20989c79b6fce262432588dfacec2af082d1923ab4dca23e7e5c325ff608278e"
+        },
+        "nonvacuity": "The second concatenation hit and seventh digit sum hit are both eighty five. The first entries differ, so the starting rank matters.",
+        "preparer": "site-publication-2f8ad2ca849d1e7446614f322a9e5bf2434541d9",
+        "reviewer": "site-review-UaTggv1jRIUGKqe0iYsvzz3sHI235YsM_V8oVEPR7Gc",
+        "source_sha256": "1bdbe96e9eb8a22bf88a1133da26bacf6050512d73464594ed12953b58745a91",
+        "target_digest": "6f6ad75af89e9fcf572f28458a06cbb5e09142c6007377897cab0eaa16dfe185"
+      },
+      "source": {
+        "authors": [
+          "Michael S. Branicky"
+        ],
+        "locator": "OEIS A402181, revision fifteen, lines four and seven, the concatenation rule and the conjecture by Michael S. Branicky, with offset on line twenty four",
+        "path": "README.md",
+        "prior_credit": "Michael S. Branicky proposed the shift in Dean Grayson’s A402181 on November 16, 2026. The comparison sequence is A095412 by Labos Elemer. The parenthetical A063565 in the preceding comment refers to a different sequence.",
+        "revision": "2f8ad2ca849d1e7446614f322a9e5bf2434541d9",
+        "sha256": "1bdbe96e9eb8a22bf88a1133da26bacf6050512d73464594ed12953b58745a91"
+      },
+      "state": "ready",
+      "target_digest": "6f6ad75af89e9fcf572f28458a06cbb5e09142c6007377897cab0eaa16dfe185"
     }
   }
 }
